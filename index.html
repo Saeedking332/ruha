@@ -109,7 +109,8 @@
   .quran-picker select{width:100%;padding:14px 16px;border:0;border-radius:13px;background:#142f24;color:#f4eedf;font:inherit;font-size:15px;outline-offset:3px}
   .quran-surah{background:#10271f;border-radius:18px;padding:18px;margin:14px 0 22px}
   .quran-surah-title{text-align:center;color:var(--gold);font-size:20px;font-weight:800;margin:0 0 15px}
-  .quran-ayah{font-family:"Traditional Arabic","Noto Naskh Arabic","Amiri",serif;font-size:23px;line-height:2.15;color:#f4eedf;padding:8px 2px;text-align:justify}
+  .quran-ayah-flow{font-family:"Traditional Arabic","Noto Naskh Arabic","Amiri",serif;font-size:clamp(24px,4.2vw,31px);line-height:2.35;color:#f4eedf;text-align:justify;text-align-last:center;overflow-wrap:anywhere}
+  .quran-ayah-inline{white-space:normal}
   .quran-ayah-number{display:inline-grid;place-items:center;color:var(--gold);font-family:inherit;font-size:13px;min-width:27px;height:27px;border-radius:50%;background:#d7b87816;margin:0 5px}
 
   .azkar-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0}
@@ -567,18 +568,24 @@
       heading.className='quran-surah-title';
       heading.textContent=surah.name+' · '+surah.ayahs.length+' آية';
       section.appendChild(heading);
+
+      // عرض الآيات كنص قرآني متصل، مع رقم زخرفي صغير بعد كل آية.
+      const flow=document.createElement('div');
+      flow.className='quran-ayah-flow';
       surah.ayahs.forEach(ayah=>{
         if(!ayah.text) return;
-        const line=document.createElement('p');
-        line.className='quran-ayah';
-        line.append(document.createTextNode(ayah.text+' '));
+        const text=document.createElement('span');
+        text.className='quran-ayah-inline';
+        text.textContent=ayah.text+' ';
+        flow.appendChild(text);
         const number=document.createElement('span');
         number.className='quran-ayah-number';
         number.textContent=ayah.numberInSurah;
-        line.appendChild(number);
-        section.appendChild(line);
+        number.setAttribute('aria-label','الآية '+ayah.numberInSurah);
+        flow.append(number,document.createTextNode(' '));
       });
-      if(!section.querySelector('.quran-ayah')) throw new Error('لم تصل نصوص الآيات');
+      if(!flow.querySelector('.quran-ayah-inline')) throw new Error('لم تصل نصوص الآيات');
+      section.appendChild(flow);
       quranContent.replaceChildren(section);
     }
 
@@ -591,10 +598,15 @@
         let surah=surahCache.get(number);
         if(!surah){
           try{
-            surah=await fetchAlQuran('surah/'+number+'/quran-uthmani',3);
+            // نفس مسار المشروع السابق: /surah/{number} يعيد بيانات السورة وآياتها مباشرة.
+            surah=await fetchAlQuran('surah/'+number,3);
           }catch(primaryError){
-            // إصدار نص بديل احتياطي إذا تعطل إصدار الرسم العثماني.
-            surah=await fetchAlQuran('surah/'+number+'/quran-simple',2);
+            // احتياطي بإصدار الرسم العثماني ثم النص المبسط عند تعطل المسار الافتراضي.
+            try{
+              surah=await fetchAlQuran('surah/'+number+'/quran-uthmani',2);
+            }catch(uthmaniError){
+              surah=await fetchAlQuran('surah/'+number+'/quran-simple',2);
+            }
           }
           if(!surah || Number(surah.number)!==Number(number) || !Array.isArray(surah.ayahs)) {
             throw new Error('بيانات السورة غير صالحة');
