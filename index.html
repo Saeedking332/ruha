@@ -109,9 +109,8 @@
   .quran-picker select{width:100%;padding:14px 16px;border:0;border-radius:13px;background:#142f24;color:#f4eedf;font:inherit;font-size:15px;outline-offset:3px}
   .quran-surah{background:#10271f;border-radius:18px;padding:18px;margin:14px 0 22px}
   .quran-surah-title{text-align:center;color:var(--gold);font-size:20px;font-weight:800;margin:0 0 15px}
-  .quran-ayah-flow{font-family:"Traditional Arabic","Noto Naskh Arabic","Amiri",serif;font-size:clamp(24px,4.2vw,31px);line-height:2.35;color:#f4eedf;text-align:center;text-align-last:center;word-spacing:normal;letter-spacing:normal;overflow-wrap:normal}
-  .quran-ayah-inline{white-space:normal}
-  .quran-ayah-number{display:inline-grid;place-items:center;color:var(--gold);font-family:inherit;font-size:13px;min-width:27px;height:27px;border-radius:50%;background:#d7b87816;margin:0 5px}
+  .quran-ayah-flow{direction:rtl;font-family:"Traditional Arabic","Noto Naskh Arabic","Amiri",serif;font-size:clamp(24px,4.2vw,31px);line-height:2.15;color:#f4eedf;text-align:center;text-align-last:center;word-spacing:0;letter-spacing:0;overflow-wrap:normal;white-space:normal}
+  .quran-ayah-number{display:inline-grid;place-items:center;vertical-align:middle;color:var(--gold);font-family:inherit;font-size:13px;min-width:25px;height:25px;border-radius:50%;background:#d7b87816;margin:0 2px}
 
   .azkar-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0}
   .azkar-tab{border:0;background:#ffffff08;color:var(--muted);padding:12px 7px;border-radius:12px;font-size:13px;cursor:pointer}
@@ -573,18 +572,16 @@
       const flow=document.createElement('div');
       flow.className='quran-ayah-flow';
       surah.ayahs.forEach(ayah=>{
-        if(!ayah.text) return;
-        const text=document.createElement('span');
-        text.className='quran-ayah-inline';
-        text.textContent=ayah.text+' ';
-        flow.appendChild(text);
+        const ayahText=typeof ayah.text==='string' ? ayah.text.trim().replace(/\\s+/g,' ') : '';
+        if(!ayahText) return;
+        flow.appendChild(document.createTextNode(ayahText+' '));
         const number=document.createElement('span');
         number.className='quran-ayah-number';
         number.textContent=ayah.numberInSurah;
         number.setAttribute('aria-label','الآية '+ayah.numberInSurah);
         flow.append(number,document.createTextNode(' '));
       });
-      if(!flow.querySelector('.quran-ayah-inline')) throw new Error('لم تصل نصوص الآيات');
+      if(!flow.textContent.trim()) throw new Error('لم تصل نصوص الآيات');
       section.appendChild(flow);
       quranContent.replaceChildren(section);
     }
