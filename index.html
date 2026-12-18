@@ -111,6 +111,26 @@
   .quran-surah-title{text-align:center;color:var(--gold);font-size:20px;font-weight:800;margin:0 0 15px}
   .quran-ayah{font-family:"Traditional Arabic","Noto Naskh Arabic","Amiri",serif;font-size:23px;line-height:2.15;color:#f4eedf;padding:8px 2px;text-align:justify}
   .quran-ayah-number{display:inline-grid;place-items:center;color:var(--gold);font-family:inherit;font-size:13px;min-width:27px;height:27px;border-radius:50%;background:#d7b87816;margin:0 5px}
+
+  .azkar-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0}
+  .azkar-tab{border:0;background:#ffffff08;color:var(--muted);padding:12px 7px;border-radius:12px;font-size:13px;cursor:pointer}
+  .azkar-tab.active{background:#d7b8781c;color:var(--gold)}
+  .azkar-api-card{background:#142f24;border-radius:20px;padding:24px 18px;margin:14px 0 24px;text-align:center;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .azkar-api-kicker{font-size:12px;color:var(--gold);margin-bottom:14px}
+  .azkar-api-text{font-family:"Traditional Arabic","Noto Naskh Arabic","Amiri",serif;font-size:clamp(22px,4vw,29px);line-height:2.05;color:#f5efdf;margin:0 0 12px}
+  .azkar-api-reference{font-size:12px;color:var(--mint);min-height:20px}
+  .azkar-api-count{font-size:14px;color:var(--gold);margin:16px 0 12px;font-weight:700}
+  .azkar-api-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+  .azkar-api-actions button{min-width:125px}
+  .azkar-api-status{font-size:12px;color:var(--muted);line-height:1.8;margin:12px 0 0}
+  .azkar-api-status.error{color:#e5a69b}
+  .legacy-azkar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;margin-top:18px}
+  .legacy-azkar-head strong,.legacy-azkar-head span{display:block}
+  .legacy-azkar-head strong{color:#e8ddc5;font-size:14px}
+  .legacy-azkar-head span{color:var(--muted);font-size:11px;margin-top:4px}
+  .legacy-azkar-head .secondary-btn{padding:9px 12px;font-size:12px}
+  #legacyAzkarWrap[hidden]{display:none}
+
   button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   </style>
 </head>
@@ -177,9 +197,31 @@
 
       <section class="panel" id="adhkarPanel">
         <div class="eyebrow">وردك اليومي</div><h1 class="panel-title">أذكار المساء</h1>
-        <p class="panel-description">اضغط على الذكر بعد قراءته لتسجيل التسبيحة. أذكارك الأصلية محفوظة كما هي.</p>
-        <div class="controls"><button id="resetBtn">إعادة تعيين الأذكار</button></div>
-        <ul class="dhikr-list" id="dhikrList"></ul>
+        <p class="panel-description">أذكار الصباح والمساء وأدعية الأنبياء، مع الاحتفاظ بورد المساء الأصلي كاملًا.</p>
+        <div class="azkar-tabs" role="group" aria-label="أنواع الأذكار">
+          <button class="azkar-tab active" data-azkar-type="m">أذكار الصباح</button>
+          <button class="azkar-tab" data-azkar-type="e">أذكار المساء</button>
+          <button class="azkar-tab" data-azkar-type="pd">أدعية الأنبياء</button>
+        </div>
+        <section class="azkar-api-card" aria-live="polite">
+          <div class="azkar-api-kicker" id="azkarCategoryLabel">ورد الصباح</div>
+          <p class="azkar-api-text" id="azkarApiText">جارٍ جلب ذكر من المصدر…</p>
+          <div class="azkar-api-reference" id="azkarApiReference"></div>
+          <div class="azkar-api-count" id="azkarApiCount">0 / 1</div>
+          <div class="azkar-api-actions">
+            <button class="primary-btn" id="azkarCountButton" disabled>احتسب الذكر</button>
+            <button class="secondary-btn" id="azkarNextButton">ذكر آخر</button>
+          </div>
+          <p class="azkar-api-status" id="azkarApiStatus" role="status"></p>
+        </section>
+        <div class="legacy-azkar-head">
+          <div><strong>ورد المساء الأصلي</strong><span>31 ذكرًا محفوظًا داخل التطبيق</span></div>
+          <button class="secondary-btn" id="toggleLegacyAzkar" aria-expanded="false">عرض الورد</button>
+        </div>
+        <div id="legacyAzkarWrap" hidden>
+          <div class="controls"><button id="resetBtn">إعادة تعيين الورد الأصلي</button></div>
+          <ul class="dhikr-list" id="dhikrList"></ul>
+        </div>
       </section>
 
       <section class="panel" id="aboutPanel">
@@ -286,7 +328,139 @@
       saveState(state); renderList(state);
     }
     document.getElementById('resetBtn').addEventListener('click', resetAll);
+
     renderList(loadState());
+
+    // واجهة API للأذكار: المصدر يعيد ذكرًا واحدًا عشوائيًا لكل طلب.
+    const azkarTypes = {
+      m: { label: 'أذكار الصباح', param: 'm', storage: 'ruhaApiMorning' },
+      e: { label: 'أذكار المساء', param: 'e', storage: 'ruhaApiEvening' },
+      pd: { label: 'أدعية الأنبياء', param: 'pd', storage: 'ruhaApiProphets' }
+    };
+    let activeAzkarType = 'm';
+    let azkarRequestId = 0;
+    let activeApiAzkar = null;
+
+    function readAzkarProgress(type) {
+      try { return JSON.parse(localStorage.getItem(azkarTypes[type].storage) || 'null'); }
+      catch (error) { return null; }
+    }
+    function saveAzkarProgress(type, value) {
+      localStorage.setItem(azkarTypes[type].storage, JSON.stringify(value));
+    }
+    function findAzkarText(value) {
+      if (typeof value === 'string' && value.trim()) return value.trim();
+      if (Array.isArray(value)) {
+        for (const entry of value) { const found = findAzkarText(entry); if (found) return found; }
+      }
+      if (value && typeof value === 'object') {
+        for (const key of ['content','zekr','text','dhikr','dua','description']) {
+          if (typeof value[key] === 'string' && value[key].trim()) return value[key].trim();
+        }
+        for (const key of ['data','result','item']) {
+          if (value[key]) { const found = findAzkarText(value[key]); if (found) return found; }
+        }
+      }
+      return '';
+    }
+    function findAzkarMeta(value, keys) {
+      if (!value || typeof value !== 'object') return null;
+      for (const key of keys) if (value[key] !== undefined && value[key] !== null && value[key] !== '') return value[key];
+      for (const key of ['data','result','item']) {
+        const found = findAzkarMeta(value[key], keys);
+        if (found !== null) return found;
+      }
+      return null;
+    }
+    function paintApiAzkar(item) {
+      document.getElementById('azkarCategoryLabel').textContent = azkarTypes[activeAzkarType].label;
+      document.getElementById('azkarApiText').textContent = item.text;
+      document.getElementById('azkarApiReference').textContent = item.reference || '';
+      document.getElementById('azkarApiCount').textContent = item.current + ' / ' + item.target;
+      document.getElementById('azkarCountButton').disabled = item.current >= item.target;
+      document.getElementById('azkarCountButton').textContent = item.current >= item.target ? 'اكتمل الذكر ✓' : 'احتسب الذكر';
+      document.getElementById('azkarApiStatus').textContent = item.current >= item.target ? 'أحسنت، تقبّل الله منك.' : 'اضغط بعد إتمام الذكر لتسجيله، وسيُحفظ تقدمك على هذا الجهاز.';
+      document.getElementById('azkarApiStatus').classList.remove('error');
+    }
+    async function loadApiAzkar(type, forceNew=false) {
+      activeAzkarType = type;
+      const requestId = ++azkarRequestId;
+      const config = azkarTypes[type];
+      document.querySelectorAll('[data-azkar-type]').forEach(button => button.classList.toggle('active', button.dataset.azkarType === type));
+      document.getElementById('azkarCategoryLabel').textContent = config.label;
+      const status = document.getElementById('azkarApiStatus');
+      const textNode = document.getElementById('azkarApiText');
+      const countNode = document.getElementById('azkarApiCount');
+      const countButton = document.getElementById('azkarCountButton');
+      const saved = readAzkarProgress(type);
+      if (!forceNew && saved && saved.text) {
+        activeApiAzkar = saved;
+        paintApiAzkar(saved);
+        return;
+      }
+      textNode.textContent = 'جارٍ جلب ذكر من المصدر…';
+      document.getElementById('azkarApiReference').textContent = '';
+      countNode.textContent = '';
+      countButton.disabled = true;
+      status.textContent = 'نتصل بمصدر الأذكار…';
+      status.classList.remove('error');
+      try {
+        let payload, lastError;
+        for (let attempt=0; attempt<2; attempt++) {
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 12000);
+          try {
+            const response = await fetch('https://azkar.ml/zekr?' + config.param + '=true&json=true', {
+              method:'GET', mode:'cors', cache:'no-store', signal:controller.signal,
+              headers:{'Accept':'application/json'}
+            });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            payload = await response.json();
+            break;
+          } catch (error) {
+            lastError = error;
+            if (attempt === 0) await new Promise(resolve => setTimeout(resolve, 600));
+          } finally { clearTimeout(timeout); }
+        }
+        if (!payload) throw lastError || new Error('تعذر الاتصال بالمصدر');
+        const text = findAzkarText(payload);
+        if (!text) throw new Error('صيغة البيانات غير متوقعة');
+        if (requestId !== azkarRequestId) return;
+        const rawCount = Number(findAzkarMeta(payload, ['count','repeat','repetitions']));
+        const target = Number.isFinite(rawCount) && rawCount > 0 ? Math.min(rawCount, 1000) : 1;
+        const reference = findAzkarMeta(payload, ['reference','source','category']);
+        activeApiAzkar = { text, reference: typeof reference === 'string' ? reference : '', current:0, target };
+        saveAzkarProgress(type, activeApiAzkar);
+        paintApiAzkar(activeApiAzkar);
+      } catch (error) {
+        if (requestId !== azkarRequestId) return;
+        textNode.textContent = 'لم نتمكن من جلب الذكر الآن.';
+        countNode.textContent = '';
+        status.textContent = 'قد يكون المصدر غير متاح أو يمنع الاتصال من المتصفح. اضغط «ذكر آخر» للمحاولة مجددًا.';
+        status.classList.add('error');
+        console.warn('Azkar API request failed:', error);
+      }
+    }
+    document.querySelectorAll('[data-azkar-type]').forEach(button => {
+      button.addEventListener('click', () => loadApiAzkar(button.dataset.azkarType));
+    });
+    document.getElementById('azkarNextButton').addEventListener('click', () => loadApiAzkar(activeAzkarType, true));
+    document.getElementById('azkarCountButton').addEventListener('click', () => {
+      if (!activeApiAzkar || activeApiAzkar.current >= activeApiAzkar.target) return;
+      activeApiAzkar.current++;
+      saveAzkarProgress(activeAzkarType, activeApiAzkar);
+      paintApiAzkar(activeApiAzkar);
+    });
+    const legacyToggle = document.getElementById('toggleLegacyAzkar');
+    legacyToggle.addEventListener('click', () => {
+      const wrap = document.getElementById('legacyAzkarWrap');
+      const opening = wrap.hidden;
+      wrap.hidden = !opening;
+      legacyToggle.textContent = opening ? 'إخفاء الورد' : 'عرض الورد';
+      legacyToggle.setAttribute('aria-expanded', String(opening));
+    });
+    loadApiAzkar('m');
+
   
     const panels = {
       home: document.getElementById('homePanel'),
