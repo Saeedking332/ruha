@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>أذكار المساء</title>
+  <title>RUHA | روحك أقرب</title>
   <style>
     body { background: linear-gradient(to bottom, #0a0a0a, #121212); color: #ffffff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; text-align: center; }
     h1 { color: #4caf50; font-size: 2.5rem; margin-bottom: 20px; text-shadow: 0 0 10px rgba(76, 175, 80, 0.5); }
@@ -22,11 +22,169 @@
     .dhikr-item.completed::after { content: "✓"; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #66bb6a; font-size: 1.8rem; font-weight: bold; animation: slideIn 0.5s ease forwards; }
     @keyframes slideIn { from { opacity: 0; left: -20px; } to { opacity: 1; left: 15px; } }
   </style>
+  <style>
+  :root{--bg:#071713;--panel:#10251f;--panel2:#142d25;--gold:#d7b878;--mint:#9fc9ad;--muted:#a6b8ae;--line:rgba(215,184,120,.18)}
+  *{box-sizing:border-box}
+  body{margin:0;padding:0 0 112px;background:radial-gradient(ellipse at 50% -20%,#1b4637 0%,#0b2019 48%,#06110e 100%);color:#f4f4eb;font-family:"Segoe UI",Tahoma,Arial,sans-serif;text-align:right;min-height:100vh}
+  button{font:inherit}
+  .app-shell{width:min(100%,920px);margin:auto;padding:24px 22px 34px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{width:44px;height:44px;border:1px solid var(--line);border-radius:15px;display:grid;place-items:center;color:var(--gold);font-size:25px;background:linear-gradient(145deg,#183a2e,#0d211a);box-shadow:0 8px 30px #0003}
+  .brand-name{font-size:22px;font-weight:800;letter-spacing:2px;color:#f4e9ce}
+  .brand-sub{font-size:11px;color:var(--muted);margin-top:2px}
+  .date-chip{font-size:12px;color:var(--mint);border:1px solid var(--line);padding:9px 13px;border-radius:30px;background:#ffffff08}
+  .eyebrow{font-size:12px;color:var(--gold);letter-spacing:1px;margin-bottom:10px}
+  .welcome{font-size:clamp(27px,5vw,39px);line-height:1.5;margin:0 0 9px;font-weight:700;color:#f5f0e5}
+  .intro{color:var(--muted);font-size:14px;line-height:1.9;margin:0 0 25px}
+  .verse-card{position:relative;overflow:hidden;border:1px solid rgba(215,184,120,.28);border-radius:27px;padding:30px 26px 24px;background:linear-gradient(140deg,rgba(31,75,57,.96),rgba(12,36,28,.98) 68%,rgba(12,29,24,.98));box-shadow:0 24px 60px #0004}
+  .verse-card:before{content:"۞";position:absolute;left:15px;top:-22px;font-size:150px;color:#d7b8780c;pointer-events:none}
+  .verse-label{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:12px;border:1px solid #d7b87844;border-radius:30px;padding:7px 12px;margin-bottom:18px}
+  .verse-text{position:relative;font-family:"Traditional Arabic","Noto Naskh Arabic","Amiri",serif;font-size:clamp(25px,4.5vw,36px);line-height:2.05;text-align:center;color:#fff9e9;margin:0 auto 17px;max-width:760px}
+  .verse-ref{text-align:center;color:#d9c89f;font-size:13px}
+  .home-actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 34px}
+  .primary-btn,.secondary-btn{border:0;border-radius:14px;padding:13px 19px;cursor:pointer;font-weight:700}
+  .primary-btn{background:var(--gold);color:#14251d;box-shadow:0 8px 25px #d7b87825}
+  .secondary-btn{background:#ffffff0b;border:1px solid var(--line);color:#f1e9d6}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 16px}
+  .section-head h2{font-size:20px;margin:0;color:#f2ead8}
+  .section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+  .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .quick-card,.stat-card,.info-card,.verse-mini{background:linear-gradient(145deg,#142d25,#0e211b);border:1px solid #ffffff12;border-radius:19px;padding:18px}
+  .quick-icon{font-size:22px;color:var(--gold);margin-bottom:12px}
+  .quick-card strong{display:block;font-size:14px;margin-bottom:5px}
+  .quick-card span{font-size:12px;color:var(--muted)}
+  .panel{display:none;animation:fadeIn .25s ease}.panel.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+  .panel-title{font-size:27px;margin:5px 0 8px;color:#f5eddb}
+  .panel-description{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 22px}
+  .dhikr-list{list-style:none;padding:0;max-width:100%;margin:0 auto}
+  .dhikr-item{background:linear-gradient(145deg,#142c24,#0d211a);margin:12px 0;padding:20px;border-radius:18px;cursor:pointer;transition:.2s;border:1px solid #ffffff10;border-right:3px solid var(--gold);display:flex;flex-direction:column;align-items:center;gap:10px}
+  .dhikr-item:hover:not(.completed){background:#1a382d;transform:translateY(-2px)}
+  .dhikr-item.completed{background:#173326;border-right-color:#78b58b;cursor:default}
+  .dhikr-text{font-size:18px;line-height:2;text-align:center;color:#f1eee4}
+  .counter{font-size:14px;font-weight:800;color:var(--gold);min-width:48px;height:34px;display:grid;place-items:center;border-radius:30px;background:#d7b87814}
+  .dhikr-item.completed .counter{color:#a6d6b5}
+  .controls{margin:16px 0 20px;max-width:none;text-align:left}
+  #resetBtn{background:#ffffff0a;color:#dfc993;border:1px solid var(--line);padding:10px 15px;border-radius:12px;font-size:13px;cursor:pointer}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+  .stat-value{font-size:28px;color:var(--gold);font-weight:800;display:block;margin-bottom:5px}
+  .stat-label{font-size:12px;color:var(--muted)}
+  .progress-track{height:10px;border-radius:20px;background:#ffffff12;overflow:hidden;margin:13px 0}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a2c8a9,#d7b878);border-radius:20px;transition:width .3s}
+  .progress-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+  .tasbeeh-wrap{text-align:center;padding:26px 18px;background:linear-gradient(145deg,#17392c,#0d211a);border:1px solid var(--line);border-radius:25px}
+  .tasbeeh-count{font-size:clamp(58px,12vw,86px);font-weight:800;color:#f4e6c4;line-height:1.3;font-variant-numeric:tabular-nums}
+  .tasbeeh-label{color:var(--mint);font-size:14px;margin-bottom:22px}
+  .tasbeeh-button{width:min(220px,65vw);height:min(220px,65vw);border-radius:50%;border:8px solid #d7b87855;background:radial-gradient(circle at 35% 28%,#2e614a,#153626 72%);color:#fff1cf;font-size:24px;font-weight:700;box-shadow:0 12px 35px #0005,inset 0 0 0 2px #d7b87855;cursor:pointer;transition:transform .1s}
+  .tasbeeh-button:active{transform:scale(.96)}
+  .tasbeeh-controls{display:flex;justify-content:center;gap:10px;margin-top:20px}
+  .verse-mini{margin:12px 0;padding:20px}
+  .verse-mini p{font-family:"Traditional Arabic","Noto Naskh Arabic",serif;font-size:23px;line-height:1.9;text-align:center;margin:0 0 8px;color:#f4eedf}
+  .verse-mini small{display:block;text-align:center;color:var(--gold)}
+  .quran-note{padding:16px;border-radius:15px;border:1px dashed #d7b87855;color:var(--muted);font-size:12px;line-height:1.8;margin-top:16px}
+  .about-mark{font-size:46px;color:var(--gold);text-align:center;margin:18px}
+  .info-card{margin:12px 0;line-height:1.9;color:#e9e7dc;font-size:14px}
+  .info-card strong{color:var(--gold)}
+  .bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(6,18,14,.94);backdrop-filter:blur(18px);border-top:1px solid #d7b87825;display:flex;justify-content:center}
+  .nav-inner{width:min(100%,720px);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  .nav-item{border:0;background:transparent;color:#8da398;border-radius:13px;padding:8px 3px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;font-size:10px;transition:.2s}
+  .nav-item .nav-icon{font-size:20px;line-height:1.2}
+  .nav-item.active{background:#d7b87816;color:var(--gold)}
+  .nav-item.active .nav-icon{transform:translateY(-1px)}
+  @media(min-width:760px){.app-shell{padding-top:32px}.verse-card{padding:38px}.quick-grid{gap:16px}.nav-item{font-size:12px;padding:10px}}
+  @media(max-width:480px){.app-shell{padding:19px 15px 28px}.topbar{margin-bottom:27px}.date-chip{font-size:10px;padding:8px}.quick-grid{grid-template-columns:1fr 1fr}.quick-card:last-child{grid-column:span 2}.stats-grid{gap:8px}.stat-card{padding:14px 10px}.stat-value{font-size:23px}.dhikr-text{font-size:16px}.nav-item{font-size:9px}.nav-item .nav-icon{font-size:18px}}
+  </style>
 </head>
+
 <body>
-  <h1>أذكار المساء</h1>
-  <div class="controls"><button id="resetBtn">إعادة تعيين الكل</button></div>
-  <ul class="dhikr-list" id="dhikrList"></ul>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">۞</div><div><div class="brand-name">RUHA</div><div class="brand-sub">مساحة لسكينة روحك</div></div></div>
+      <div class="date-chip">✦ رحلة يومية مع الذكر</div>
+    </header>
+
+    <main>
+      <section class="panel active" id="homePanel">
+        <div class="eyebrow">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+        <h1 class="welcome">اجعل لقلبك نصيبًا من السكينة</h1>
+        <p class="intro">لحظات صغيرة من الذكر والتدبر، تصنع فرقًا كبيرًا في يومك.</p>
+        <article class="verse-card">
+          <div class="verse-label">۞ آية اليوم</div>
+          <p class="verse-text">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
+          <div class="verse-ref">سورة الرعد · الآية ٢٨</div>
+        </article>
+        <div class="home-actions">
+          <button class="primary-btn" data-go="adhkar">ابدأ أذكارك ←</button>
+          <button class="secondary-btn" data-go="quran">تدبّر آية</button>
+        </div>
+        <div class="section-head"><div><h2>مساحتك اليومية</h2><p>اختر ما يقرّب قلبك إلى الطمأنينة</p></div></div>
+        <div class="quick-grid">
+          <div class="quick-card"><div class="quick-icon">◷</div><strong>إحصائياتك</strong><span>تابع تقدمك اليومي</span></div>
+          <div class="quick-card"><div class="quick-icon">۞</div><strong>القرآن الكريم</strong><span>آيات للتدبر والقراءة</span></div>
+          <div class="quick-card"><div class="quick-icon">◉</div><strong>المسبحة</strong><span>اذكر الله في كل وقت</span></div>
+        </div>
+      </section>
+
+      <section class="panel" id="statsPanel">
+        <div class="eyebrow">تقدّمك في RUHA</div><h1 class="panel-title">إحصائياتك</h1>
+        <p class="panel-description">كل ذكر هو خطوة جميلة. تابع إنجازك في أذكار المساء.</p>
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-value" id="statDone">0</span><span class="stat-label">أذكار مكتملة</span></div>
+          <div class="stat-card"><span class="stat-value" id="statRemaining">31</span><span class="stat-label">أذكار متبقية</span></div>
+          <div class="stat-card"><span class="stat-value" id="statPercent">0%</span><span class="stat-label">نسبة الإنجاز</span></div>
+        </div>
+        <div class="info-card"><strong>إنجاز أذكار المساء</strong><div class="progress-track"><div class="progress-fill" id="statsProgress"></div></div><div class="progress-caption"><span id="progressDone">0 من 31</span><span id="progressPercent">0%</span></div></div>
+        <div class="info-card">يتم حفظ تقدمك على هذا الجهاز تلقائيًا.</div>
+      </section>
+
+      <section class="panel" id="quranPanel">
+        <div class="eyebrow">نورٌ وهداية</div><h1 class="panel-title">القرآن الكريم</h1>
+        <p class="panel-description">آيات نتوقف معها، ونقرأها بقلوب حاضرة.</p>
+        <article class="verse-card"><div class="verse-label">آية للتدبر</div><p class="verse-text">وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ</p><div class="verse-ref">سورة الحديد · الآية ٤</div></article>
+        <div class="verse-mini"><p>فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ</p><small>سورة البقرة · الآية ١٥٢</small></div>
+        <div class="verse-mini"><p>وَقُل رَّبِّ زِدْنِي عِلْمًا</p><small>سورة طه · الآية ١١٤</small></div>
+        <div class="quran-note">هذه مساحة الآيات المختارة في النسخة الحالية. سيتم توسيعها لاحقًا لتشمل المصحف كاملًا مع السور والبحث والاستماع.</div>
+      </section>
+
+      <section class="panel" id="tasbeehPanel">
+        <div class="eyebrow">على مهلٍ… اذكر الله</div><h1 class="panel-title">المسبحة الإلكترونية</h1>
+        <p class="panel-description">اضغط على الدائرة مع كل تسبيحة، وسيُحفظ العدد تلقائيًا.</p>
+        <div class="tasbeeh-wrap">
+          <div class="tasbeeh-label">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+          <div class="tasbeeh-count" id="tasbeehCount">0</div>
+          <button class="tasbeeh-button" id="tasbeehButton" aria-label="إضافة تسبيحة">سبّح</button>
+          <div class="tasbeeh-controls"><button class="secondary-btn" id="tasbeehReset">إعادة التصفير</button></div>
+        </div>
+      </section>
+
+      <section class="panel" id="adhkarPanel">
+        <div class="eyebrow">وردك اليومي</div><h1 class="panel-title">أذكار المساء</h1>
+        <p class="panel-description">اضغط على الذكر بعد قراءته لتسجيل التسبيحة. أذكارك الأصلية محفوظة كما هي.</p>
+        <div class="controls"><button id="resetBtn">إعادة تعيين الأذكار</button></div>
+        <ul class="dhikr-list" id="dhikrList"></ul>
+      </section>
+
+      <section class="panel" id="aboutPanel">
+        <div class="eyebrow">عن التطبيق</div><h1 class="panel-title">عن RUHA</h1>
+        <div class="about-mark">۞</div>
+        <div class="info-card"><strong>RUHA — روحك أقرب</strong><br>رفيقك اليومي للذكر والتدبر، صُمم ليمنحك مساحة هادئة تجمع الأذكار والقرآن والمسبحة في تجربة بسيطة ومريحة.</div>
+        <div class="info-card"><strong>رؤيتنا</strong><br>أن نجعل لحظات الذكر أقرب وأسهل، وأن يكون التطبيق مساحة هادئة تساعدك على الاستمرار.</div>
+        <div class="info-card"><strong>الإصدار</strong><br>الإصدار التجريبي الأول · 1.0</div>
+        <div class="info-card"><strong>تنويه</strong><br>تقدم الأذكار والمسبحة يُحفظ محليًا على جهازك في هذه النسخة.</div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <div class="nav-inner">
+      <button class="nav-item" data-tab="stats"><span class="nav-icon">◷</span><span>الإحصائيات</span></button>
+      <button class="nav-item" data-tab="quran"><span class="nav-icon">۞</span><span>القرآن</span></button>
+      <button class="nav-item" data-tab="tasbeeh"><span class="nav-icon">◉</span><span>المسبحة</span></button>
+      <button class="nav-item" data-tab="adhkar"><span class="nav-icon">☾</span><span>الأذكار</span></button>
+      <button class="nav-item" data-tab="about"><span class="nav-icon">ⓘ</span><span>About</span></button>
+    </div>
+  </nav>
   <script>
     // نصوص وأعداد الأذكار من ملف أذكارك الأصلي دون تغيير.
     const eveningAdhkar = [
@@ -101,6 +259,7 @@
         if (!data.completed) li.addEventListener('click', handleDhikrClick);
         list.appendChild(li);
       });
+      if (typeof updateStats === 'function') updateStats();
     }
     function handleDhikrClick(event) {
       const id = event.currentTarget.dataset.id; const state = loadState();
@@ -111,6 +270,42 @@
     }
     document.getElementById('resetBtn').addEventListener('click', resetAll);
     renderList(loadState());
+  
+    const panels = {
+      home: document.getElementById('homePanel'),
+      stats: document.getElementById('statsPanel'),
+      quran: document.getElementById('quranPanel'),
+      tasbeeh: document.getElementById('tasbeehPanel'),
+      adhkar: document.getElementById('adhkarPanel'),
+      about: document.getElementById('aboutPanel')
+    };
+    function showPanel(name) {
+      Object.entries(panels).forEach(([key, panel]) => panel.classList.toggle('active', key === name));
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === name));
+      if (name === 'stats') updateStats();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => showPanel(btn.dataset.tab)));
+    document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => showPanel(btn.dataset.go)));
+    function updateStats() {
+      const state = loadState();
+      const done = eveningAdhkar.filter(item => (state[item.id] || {}).completed).length;
+      const total = eveningAdhkar.length;
+      const percent = Math.round(done / total * 100);
+      document.getElementById('statDone').textContent = done;
+      document.getElementById('statRemaining').textContent = total - done;
+      document.getElementById('statPercent').textContent = percent + '%';
+      document.getElementById('statsProgress').style.width = percent + '%';
+      document.getElementById('progressDone').textContent = done + ' من ' + total;
+      document.getElementById('progressPercent').textContent = percent + '%';
+    }
+    let tasbeeh = Number(localStorage.getItem('ruhaTasbeeh') || 0);
+    const tasbeehCount = document.getElementById('tasbeehCount');
+    function paintTasbeeh(){tasbeehCount.textContent=tasbeeh;localStorage.setItem('ruhaTasbeeh',String(tasbeeh));}
+    document.getElementById('tasbeehButton').addEventListener('click',()=>{tasbeeh++;paintTasbeeh();});
+    document.getElementById('tasbeehReset').addEventListener('click',()=>{if(confirm('هل تريد تصفير عداد المسبحة؟')){tasbeeh=0;paintTasbeeh();}});
+    paintTasbeeh();
+    updateStats();
   </script>
 </body>
 </html>
